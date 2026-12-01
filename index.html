@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My Reading Shelf</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,19 +14,38 @@
    COLOUR and TYPE: blush wall, honey wood, pastel spines, raspberry accent; Fredoka titles, Nunito body, Caveat for reviews
    LAYOUT: title + stats, bookcase, currently reading, yearly page calendar */
 :root{color-scheme:light dark;
---bg:light-dark(#fbe9ec,#1d1517);--ink:light-dark(#3b2a2f,#f6e7ea);--soft:light-dark(#8a6b73,#c9aab2);
+--bg:light-dark(#fbe9ec,#1d1517);--ink:light-dark(#3b2a2f,#f6e7ea);--soft:light-dark(#755660,#c9aab2);
 --card:light-dark(#fff7f8,#2a1f22);--line:light-dark(#efc9d1,#4a3439);
 --wood:light-dark(#c48d5c,#8d5f3c);--woodd:light-dark(#9a6740,#5e3d26);--back:light-dark(#ecd2c2,#33241f);
---acc:light-dark(#d9466f,#ff7fa2);--accink:light-dark(#fff,#2a1016);
+--acc:light-dark(#be2d57,#ff7fa2);--accink:light-dark(#fff,#2a1016);
 --h0:light-dark(#f3dbe0,#33262a);--h1:light-dark(#f7b3c4,#6b3442);--h2:light-dark(#ee7f9c,#a34763);--h3:light-dark(#d9466f,#d9628a);--h4:light-dark(#9e2149,#ff9bb8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
-h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,48px)}h2{font-size:24px;margin-bottom:14px}
-.top{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
-.yr{display:inline-flex;align-items:center;gap:4px;font-family:Fredoka;font-size:22px;color:var(--soft)}
+/* layout: mobile first; 768 tablet; 1024 desktop sidebar */
+.wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:max(16px,4vw,env(safe-area-inset-left))}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,44px)}h2{font-size:21px;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:4px}
+.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.top .hd-acts{display:none}
+.layout{display:flex;flex-direction:column;gap:32px;padding-top:16px;padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+.side,.maincol{display:flex;flex-direction:column;gap:32px}
+section{scroll-margin-top:16px}
+/* bottom action bar (phones) */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock .btn{flex:1;min-height:48px}
+/* goal card */
+.goal{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.goal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.lbl{display:block;font-size:14px;font-weight:800;color:var(--soft)}
+.gnum{display:block;font:600 34px/1.1 Fredoka;color:var(--ink)}.gnum small{font:600 17px Nunito;color:var(--soft)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.goal .bar{height:12px}
+.mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0;font-size:14px}
+.mstats div{display:flex;flex-direction:column-reverse;background:var(--bg);border-radius:12px;padding:8px 10px}
+.mstats dt{color:var(--soft);line-height:1.25}.mstats dd{font:600 22px/1.2 Fredoka}
+.yr{display:inline-flex;align-items:center;gap:2px;font-family:Fredoka;font-size:20px;color:var(--soft)}
 .yr button{background:none;border:0;color:inherit;font:inherit;width:44px;height:44px;border-radius:50%;cursor:pointer}
 .yr button:hover{background:var(--line)}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
@@ -34,18 +53,18 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:24px;margin-bottom:14px}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .btn.del{background:transparent;color:var(--acc)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.spine:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.chip{background:var(--card);border-radius:16px;padding:10px 16px;border:2px solid var(--line);font-size:14px;color:var(--soft);text-align:left;font-family:Nunito;cursor:default}
-.chip b{display:block;font:600 24px Fredoka;color:var(--ink);white-space:nowrap}
-button.chip{cursor:pointer}
-.note{font-size:14px;color:var(--soft);margin:10px 0 0}.note:empty{display:none}
+button{touch-action:manipulation}
+.btn,.lrow,.spine,.rrow button,.filt button,.yr button{transition:transform .15s ease-out,background-color .2s,border-color .2s}
+.btn:active,.lrow:active,.filt button:active,.rrow button:active{transform:scale(.97)}
+.btn:hover{filter:brightness(1.06)}.btn.ghost:hover{background:var(--line)}
+.note{font-size:14px;color:var(--soft);margin:6px auto 0}.note:empty{display:none}
 /* bookcase */
-.case{position:relative;margin-top:22px;background:var(--wood);padding:14px 14px 0;border-radius:14px 14px 6px 6px;box-shadow:0 18px 30px -18px #0006,inset 0 0 0 3px var(--woodd)}
+.case{position:relative;margin-top:18px;background:var(--wood);padding:14px 14px 0;border-radius:14px 14px 6px 6px;box-shadow:0 18px 30px -18px #0006,inset 0 0 0 3px var(--woodd)}
 .lights{position:absolute;left:14px;right:14px;top:-10px;display:flex;pointer-events:none}
 .lights span{flex:1;height:16px;border-bottom:1.5px solid var(--woodd);border-radius:0 0 50% 50%;position:relative}
 .lights span::after{content:"";position:absolute;left:50%;bottom:-11px;width:9px;height:12px;margin-left:-4.5px;border-radius:50% 50% 45% 45%;background:var(--b,#ffd36b);box-shadow:0 0 10px 2px var(--b,#ffd36b)}
 .lights span:nth-child(3n+2){--b:#ffb3c6}.lights span:nth-child(3n){--b:#bfe3ff}
-.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;min-height:436px;padding:0 12px;background:repeating-linear-gradient(to bottom,var(--back) 0 200px,var(--woodd) 200px 203px,var(--wood) 203px 218px);border-radius:6px 6px 0 0}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;min-height:218px;padding:0 12px;background:repeating-linear-gradient(to bottom,var(--back) 0 200px,var(--woodd) 200px 203px,var(--wood) 203px 218px);border-radius:6px 6px 0 0}
 .slot{height:218px;padding-bottom:18px;display:flex;align-items:flex-end}
 .spine{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;margin-right:3px;border:0;border-radius:4px 4px 2px 2px;cursor:pointer;color:#3b2a2f;background:linear-gradient(90deg,#0000001f,#fff3 30%,#0000 55%,#00000026),var(--c);padding:10px 0 8px;font-family:Nunito;transition:transform .25s}
 .spine:hover{transform:translateY(-8px)}
@@ -69,9 +88,9 @@ button.chip{cursor:pointer}
 .muted{color:var(--soft)}
 /* heatmap */
 .scroll{overflow-x:auto;padding-bottom:6px}
-.heat{position:relative;padding-top:20px;width:max-content}
+.heat{--cs:12px;--cg:3px;position:relative;padding-top:20px;width:max-content}
 .months{position:absolute;top:0;left:0;font-size:13px;color:var(--soft)}.months span{position:absolute;white-space:nowrap}
-.cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:3px}
+.cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--cs));grid-auto-columns:var(--cs);gap:var(--cg)}
 .cells i{border-radius:3px;background:var(--h0)}.cells i.e{background:none}
 .l1{background:var(--h1)!important}.l2{background:var(--h2)!important}.l3{background:var(--h3)!important}.l4{background:var(--h4)!important}
 .cells i.t{box-shadow:0 0 0 2px var(--ink)}
@@ -93,7 +112,7 @@ button.chip{cursor:pointer}
 .pill{flex:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--h0);white-space:nowrap}
 .pill.done{background:var(--h1)}.pill.dnf{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--soft)}
 /* modal */
-.ov{position:fixed;inset:0;background:#2a10187a;display:none;align-items:center;justify-content:center;padding:16px;z-index:9;overflow-y:auto}
+.ov{position:fixed;inset:0;background:#2a10187a;display:none;align-items:center;justify-content:center;padding:16px;z-index:30;overflow-y:auto}
 .ov.on{display:flex}
 .sheet{background:var(--card);border-radius:22px;padding:22px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow-y:auto;box-shadow:0 30px 60px -20px #0008}
 .sheet h2{margin-bottom:16px}
@@ -125,38 +144,70 @@ form[data-st=want] .s-w,form[data-st=reading] .s-r,form[data-st=done] .s-d,form[
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}dt{color:var(--soft)}dd{margin:0;font-weight:800}
 .stars{font-size:28px;color:#f0a92e;letter-spacing:2px}
 .rev{flex:1;font:500 24px/32px Caveat;white-space:pre-wrap;overflow-wrap:anywhere;background:repeating-linear-gradient(to bottom,transparent 0 31px,var(--line) 31px 32px);margin-top:8px;min-height:192px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:10;display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;z-index:40;display:none}
 @media(max-width:600px){.spread{grid-template-columns:1fr}.pg{min-height:0}.pg.l{border-radius:8px 8px 2px 2px}.pg.r{border-radius:2px 2px 8px 8px}.two{grid-template-columns:1fr}.plant{display:none}}
-@media(prefers-reduced-motion:reduce){.pg.l{animation:none}.spine{transition:none}}
+/* phones: dialogs become bottom sheets, toast sits above the action bar */
+@media(max-width:767px){
+  .ov{align-items:flex-end;padding:0}
+  .sheet{width:100%;border-radius:22px 22px 0 0;max-height:92dvh;padding:20px max(18px,4vw) calc(20px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+  .sheet.bookv{padding:0;border-radius:0}.sheet.bookv .spread{border-radius:16px 16px 0 0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .lib-tools input{max-width:none}
+}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+/* tablet and up: actions back in the header */
+@media(min-width:768px){
+  .dock{display:none}.top .hd-acts{display:flex}
+  .layout{padding-bottom:56px}
+  h2{font-size:24px;margin-bottom:14px}
+  .yr{font-size:22px}
+}
+/* desktop: sidebar for goal + currently reading */
+@media(min-width:1024px){
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start;padding-top:24px}
+  .maincol{grid-column:1;grid-row:1}
+  .side{grid-column:2;grid-row:1}
+  .side .grid{grid-template-columns:1fr}
+  .lib{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+  .heat{--cs:11px}
+}
+@media(min-width:1600px){.heat{--cs:12px}}
+@media(min-width:1440px){.layout{grid-template-columns:minmax(0,1fr) 380px;gap:48px}}
+@media(prefers-reduced-motion:reduce){.pg.l,.sheet{animation:none}.spine,.btn,.lrow{transition:none}.btn:active,.lrow:active{transform:none}}
 </style>
 </head>
 <body>
-<main>
-<section class="band">
-  <div class="top">
-    <div><h1>My reading shelf</h1>
-      <div class="yr"><button data-act="yr" data-d="-1" aria-label="Previous year">‹</button><span id="yr"></span><button data-act="yr" data-d="1" aria-label="Next year">›</button></div></div>
-    <div class="btns"><button class="btn" data-act="log">Log pages</button><button class="btn ghost" data-act="add">Add book</button></div>
+<header class="top wrap">
+  <div class="ttl"><h1>My reading shelf</h1>
+    <div class="yr"><button data-act="yr" data-d="-1" aria-label="Previous year">‹</button><span id="yr" aria-live="polite"></span><button data-act="yr" data-d="1" aria-label="Next year">›</button></div></div>
+  <div class="btns hd-acts"><button class="btn" data-act="log">Log pages</button><button class="btn ghost" data-act="add">Add book</button></div>
+</header>
+<p class="note wrap" id="note">Opening your shelf…</p>
+<main class="layout wrap">
+  <div class="side">
+    <section aria-label="Your reading this year"><div id="stats"></div></section>
+    <section aria-labelledby="h-reading"><h2 id="h-reading">Currently reading</h2><div class="grid" id="reading"></div></section>
   </div>
-  <div class="stats" id="stats"></div>
-  <p class="note" id="note">Opening your shelf…</p>
-  <div class="case">
-    <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="shelf" id="shelf"></div>
-    <div class="base"></div>
+  <div class="maincol">
+    <section aria-labelledby="h-shelf"><h2 id="h-shelf">Finished in <span id="yr3"></span></h2>
+      <div class="case">
+        <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="shelf" id="shelf"></div>
+        <div class="base"></div>
+      </div>
+    </section>
+    <section aria-labelledby="h-want"><div class="sh"><h2 id="h-want">Want to read</h2><button class="btn ghost" data-act="add" data-want="1">Add to list</button></div><div class="grid" id="want"></div></section>
+    <section aria-labelledby="h-heat"><h2 id="h-heat">Pages read in <span id="yr2"></span></h2>
+      <div class="scroll"><div class="heat" id="heat"></div></div>
+      <div class="legend">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>
+    </section>
+    <section aria-labelledby="h-lib"><h2 id="h-lib">All my books</h2>
+      <div class="lib-tools"><input id="lib-q" type="search" placeholder="Search title or author" aria-label="Search books by title or author" autocomplete="off"><div class="filt" id="lib-f" role="group" aria-label="Show"></div></div>
+      <div class="lib" id="lib"></div>
+    </section>
   </div>
-</section>
-<section class="band"><h2>Currently reading</h2><div class="grid" id="reading"></div></section>
-<section class="band"><div class="sh"><h2>Want to read</h2><button class="btn ghost" data-act="add" data-want="1">Add to list</button></div><div class="grid" id="want"></div></section>
-<section class="band"><h2>Pages read in <span id="yr2"></span></h2>
-  <div class="scroll"><div class="heat" id="heat"></div></div>
-  <div class="legend">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>
-</section>
-<section class="band"><h2>All my books</h2>
-  <div class="lib-tools"><input id="lib-q" type="search" placeholder="Search title or author" aria-label="Search books by title or author" autocomplete="off"><div class="filt" id="lib-f" role="group" aria-label="Show"></div></div>
-  <div class="lib" id="lib"></div>
-</section>
 </main>
+<nav class="dock" aria-label="Quick actions"><button class="btn" data-act="log">Log pages</button><button class="btn ghost" data-act="add">Add book</button></nav>
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -210,12 +261,12 @@ function renderLib(){
 }
 
 function render(){
-  $('#yr').textContent=S.year;$('#yr2').textContent=S.year;
+  $('#yr').textContent=S.year;$('#yr2').textContent=S.year;$('#yr3').textContent=S.year;
   const done=shelfBooks(),days=S.years[S.year]||{},tot=Object.values(days).reduce((a,n)=>a+(+n||0),0),st=streak(),td=dayPages(today());
-  $('#stats').innerHTML=`<button class="chip" data-act="goal"><b>${done.length} / ${esc(S.settings.goal)}</b>books this year</button>
-  <div class="chip"><b>${tot.toLocaleString('en-GB')}</b>pages logged</div>
-  <div class="chip"><b>${st} day${st===1?'':'s'}</b>reading streak</div>
-  <div class="chip"><b>${td}</b>pages today</div>`;
+  const goal=+S.settings.goal||24,gp=Math.min(100,Math.round(done.length/goal*100));
+  $('#stats').innerHTML=`<div class="goal"><div class="goal-top"><div><span class="lbl">${S.year} reading goal</span><b class="gnum">${done.length} <small>of ${esc(goal)} books</small></b></div><button class="btn ghost sm" data-act="goal">Edit goal</button></div>
+  <div class="bar" role="progressbar" aria-label="Books finished toward your goal" aria-valuemin="0" aria-valuemax="${esc(goal)}" aria-valuenow="${done.length}"><i style="width:${gp}%"></i></div>
+  <dl class="mstats"><div><dt>pages logged</dt><dd>${tot.toLocaleString('en-GB')}</dd></div><div><dt>day streak</dt><dd>${st}</dd></div><div><dt>pages today</dt><dd>${td}</dd></div></dl></div>`;
   const plant=`<svg class="plant" viewBox="0 0 62 120" aria-hidden="true"><path d="M31 70C29 50 18 40 8 38c4 12 12 24 23 32zM31 70c2-24 12-38 24-42-2 16-10 32-24 42zM31 70c-3-20-2-40 2-54 6 14 6 36-2 54z" fill="#7fb07a"/><path d="M31 70c-2-14-10-22-18-24 3 9 9 18 18 24z" fill="#5f9460"/><path d="M14 72h34l-4 44H18z" fill="#e98b6b"/><path d="M12 68h38v8H12z" fill="#d97556"/></svg>`;
   $('#shelf').innerHTML=done.length?done.map(([id,b])=>{
     const p=+b.pages||250,w=Math.round(Math.min(56,Math.max(30,22+p/25))),h=140+(id.charCodeAt(id.length-1)%6)*9;
@@ -234,15 +285,16 @@ function render(){
 
 function renderHeat(){
   const y=S.year,days=S.years[y]||{},start=new Date(y,0,1),pad=(start.getDay()+6)%7,t=today();
+  const hs=getComputedStyle($('#heat')),step=(parseFloat(hs.getPropertyValue('--cs'))||12)+(parseFloat(hs.getPropertyValue('--cg'))||3);
   let cells='<i class="e"></i>'.repeat(pad),mon='';
   for(const d=new Date(start);d.getFullYear()===y;d.setDate(d.getDate()+1)){
     const k=iso(d),n=+days[k]||0,idx=pad+Math.round((d-start)/864e5);
-    if(d.getDate()===1)mon+=`<span style="left:${Math.floor(idx/7)*15}px">${d.toLocaleString('en-GB',{month:'short'})}</span>`;
+    if(d.getDate()===1)mon+=`<span style="left:${Math.floor(idx/7)*step}px">${d.toLocaleString('en-GB',{month:'short'})}</span>`;
     const lv=n<=0?0:n<10?1:n<25?2:n<50?3:4;
     cells+=`<i class="l${lv}${k===t?' t':''}" title="${fmtD(k)}: ${n} page${n===1?'':'s'}"></i>`;
   }
   $('#heat').innerHTML=`<div class="months">${mon}</div><div class="cells">${cells}</div>`;
-  const sc=$('.scroll');if(y===new Date().getFullYear()){const w=Math.floor((pad+Math.round((new Date(t+'T00:00')-start)/864e5))/7)*15;sc.scrollLeft=Math.max(0,w-sc.clientWidth+60)}else sc.scrollLeft=0;
+  const sc=$('.scroll');if(y===new Date().getFullYear()){const w=Math.floor((pad+Math.round((new Date(t+'T00:00')-start)/864e5))/7)*step;sc.scrollLeft=Math.max(0,w-sc.clientWidth+60)}else sc.scrollLeft=0;
 }
 
 /* modal */
@@ -349,6 +401,7 @@ document.addEventListener('change',e=>{
   if(f.id==='bf'&&e.target.name==='rating')f.querySelectorAll('.rate span').forEach((s,i)=>s.classList.toggle('on',i<+e.target.value));
   if(f.id==='lf'&&e.target.name==='book')syncLog();
 });
+['(min-width:1024px)','(min-width:1600px)'].forEach(q=>matchMedia(q).addEventListener('change',renderHeat));
 document.addEventListener('input',e=>{if(e.target.id==='lib-q'){LIB.q=e.target.value;renderLib()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').classList.contains('on'))closeM()});
 
